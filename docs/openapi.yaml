@@ -1,0 +1,57 @@
+openapi: 3.0.3
+info:
+  title: ParikshaHub API
+  version: 1.0.0
+servers:
+  - url: http://localhost:4000
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200': { description: API is running }
+  /api/candidates:
+    post:
+      summary: Register candidate
+      responses:
+        '201': { description: Candidate created }
+  /api/payments/callback:
+    post:
+      summary: Simulated payment gateway callback
+      responses:
+        '200': { description: Callback accepted }
+  /api/allocations/run:
+    post:
+      summary: Run deterministic allocation
+      responses:
+        '200': { description: Allocation summary }
+  /api/admit-cards/generate:
+    post:
+      summary: Queue admit card generation
+      responses:
+        '202': { description: Job queued }
+  /api/sheets/upload:
+    post:
+      summary: Ingest answer sheet answer payload
+      responses:
+        '202': { description: Sheet accepted }
+  /api/scoring/keys:
+    post:
+      summary: Create versioned answer key
+      responses:
+        '201': { description: Key created }
+  /api/scoring/run:
+    post:
+      summary: Score received sheets against a key version
+      responses:
+        '200': { description: Scoring summary }
+  /api/results/{candidateId}:
+    get:
+      summary: Retrieve candidate result
+      parameters:
+        - in: path
+          name: candidateId
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Result }
